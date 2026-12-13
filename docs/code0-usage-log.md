@@ -1,111 +1,162 @@
-# Code0 Development Usage Log
+# SecureTrack – Cybersecurity Incident Management System
 
-## Activity 1: Initial Backend Review
+SecureTrack is a MERN stack application designed to manage cybersecurity incidents through a centralized dashboard. Users can securely log in, create incidents, track their status, and manage incident records based on their assigned roles.
 
-**Task:** Review the initial Express backend structure.
+## Features
 
-**Findings:**
-- Confirmed `server.js` and `package.json` were accessible.
-- Confirmed backend folders were empty.
-- Confirmed MongoDB connection was not implemented.
-- Confirmed no tests were executed.
+- User registration and login
+- JWT-based authentication
+- Password hashing using bcrypt
+- Role-based access control (Admin and Analyst)
+- Create, view, and update incidents
+- Delete incidents (Admin only)
+- Incident severity levels: Low, Medium, High, Critical
+- Incident status tracking
+- Dashboard statistics
+- Input validation and centralized error handling
+- Login rate limiting
 
-**Changes made after review:**
-- Planned Git ignore rules for environment files, dependencies, logs, and build output.
-- No backend source code was modified during the Code0 review.
+## Technology Stack
 
-**Learning outcome:**
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Testing | Jest, Supertest |
+| Security | Helmet, CORS, express-rate-limit |
 
-Learned how to review an Express backend, identify security risks, distinguish implemented features from missing features, and plan a clean MVC architecture.
-**Independent verification:**
-- Confirmed `server.js` and `package.json` were accessible.
-- Confirmed backend folders were empty.
-- Confirmed MongoDB connection was not implemented.
-- Confirmed no tests were executed.
+## Project Architecture
 
-**Changes made after review:**
-- Planned Git ignore rules for environment files, dependencies, logs, and build output.
-- No backend source code was modified during the CodeZero review.
+```text
+SecureTrack/
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       ├── App.jsx
+│       └── main.jsx
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── tests/
+│   ├── app.js
+│   └── server.js
+├── docs/
+│   ├── screenshots/
+│   └── code0-usage-log.md
+├── .gitignore
+└── README.md
+```
 
-**Learning outcome:**
+## Installation and Setup
 
-Learned how to review an Express backend, identify security risks, distinguish implemented features from missing features, and plan a clean MVC architecture.
+### Prerequisites
 
-## Activity 2: Backend Error Middleware Review
+- Node.js and npm
+- MongoDB Atlas account or local MongoDB
+- Git
 
-**Task:** Review the Express error-handling middleware.
+### 1. Clone the repository
 
-**Tool:** Code0
+```bash
+git clone https://github.com/AbishekJeyaraj/SecureTrack.git
+cd SecureTrack
+```
 
-**Review findings:**
-- Mongoose ValidationError returns HTTP 400.
-- Mongoose CastError returns HTTP 400.
-- Identified that a plain Error with statusCode 400 falls through to HTTP 500.
-- Confirmed unexpected errors return a generic error response.
-- Confirmed stack traces are logged server-side rather than exposed in API responses.
+### 2. Configure the backend
 
-**Changes made:**
-- Read-only code review.
-- No files were modified.
+```bash
+cd server
+npm install
+```
 
-**Independent verification:**
-- Inspected the error middleware implementation.
-- Compared the reported behavior with the actual error-handling conditions.
+Create a `.env` file inside the server folder using `.env.example` as a reference.
 
-**Learning outcome:**
+Configure:
 
-Learned how Express error middleware classifies database errors, handles HTTP errors, and prevents internal error details from being exposed to API clients.
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
+CLIENT_URL=http://localhost:5173
+```
 
-## Activity 3: Authentication Security Review
+### 3. Start the backend
 
-**Task:** Review SecureTrack authentication and authorization security.
+```bash
+npm run dev
+```
 
-**Tool:** Code0 Security Reviewer
+### 4. Configure the frontend
 
-**Review findings:**
-- Identified public registration as a potential access-control concern if accounts should be restricted to approved staff.
-- Identified limitations in IP-based login rate limiting.
-- Identified email enumeration risk from duplicate-registration responses.
-- Confirmed bcrypt password hashing with cost factor 12.
-- Confirmed generic invalid-login responses.
-- Confirmed JWT verification and database user lookup in protected routes.
+Open a second terminal:
 
-**Changes made:**
-- Read-only security review.
-- No files were modified.
-- No tests were executed.
+```bash
+cd client
+npm install
+npm run dev
+```
 
-**Independent verification:**
-- Reviewed the reported file paths and compared findings with the authentication implementation.
+Open http://localhost:5173 in your browser.
 
-**Learning outcome:**
+## Running Tests
 
-Learned about account provisioning risks, distributed rate limiting, email enumeration, password hashing, and JWT-based authentication security.
+From the server directory:
 
-## Activity 4: Incident Management and Authorization Review
+```bash
+npm test
+```
 
-**Task:** Perform a read-only review of incident CRUD operations, validation, and role-based authorization.
+### Test Results
 
-**Tool:** Code0
+- Test suites: 5 passed
+- Tests: 31 passed
+- Frontend production build: successful
 
-**Review findings:**
-- Confirmed required incident fields and Mongoose schema validation.
-- Confirmed CRUD operations and appropriate HTTP status codes.
-- Confirmed update operations use an allowlist and runValidators.
-- Confirmed all incident routes require authentication.
-- Confirmed only Admin users can delete incidents.
-- Confirmed invalid IDs and missing incidents are handled separately.
-- Identified a high-priority model import casing issue affecting Linux compatibility.
-- Suggested maximum text lengths and fixed incident categories as optional improvements.
+Tests use mocked dependencies; they do not represent a full live MongoDB integration test.
 
-**Changes made:**
-- Read-only code review.
-- No files were modified.
+## Application Screenshots
 
-**Independent verification:**
-- Compared the reported model filenames with their import paths.
-- Reviewed incident routes, controller operations, and authorization middleware.
+### Login Page
 
-**Learning outcome:**
+![Login Page](docs/screenshots/login.png)
 
-Learned about cross-platform file-system compatibility, REST API validation, CRUD operations, and role-based access control.
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Incident Management
+
+![Incident Management](docs/screenshots/incident-management.png)
+
+## AI Development Tool Usage
+
+Code0 was used to review the backend architecture, error-handling middleware, authentication security, incident management, and authorization.
+
+The reviews helped identify potential security concerns, code quality improvements, and cross-platform compatibility issues.
+
+Detailed activities, findings, independent verification, and learning outcomes are documented in:
+
+`docs/code0-usage-log.md`
+
+## Limitations and Future Improvements
+
+- Use secure HttpOnly cookies for production authentication.
+- Introduce a shared rate-limit store for multiple server instances.
+- Add an administrator-controlled user approval process.
+- Add more integration tests with a test database.
+- Deploy the application to a production hosting platform.
+
+## GitHub Repository
+
+https://github.com/AbishekJeyaraj/SecureTrack
+
+---
+
+**Developed as a practical MERN stack software development assessment project.**
